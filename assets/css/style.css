@@ -404,6 +404,8 @@ a:hover { color: var(--terra); }
 
 /* ---------- figures ---------- */
 
+.foto-profiel { filter: brightness(1.12); }
+
 .figures {
   display: grid;
   gap: 1rem;
