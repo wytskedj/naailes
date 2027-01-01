@@ -115,18 +115,27 @@ a:hover { color: var(--terra); }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 4rem;
+  min-height: 4.5rem;
+  padding-block: 0.5rem;
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
   font-family: Fraunces, Georgia, serif;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
   letter-spacing: -0.01em;
 }
 .brand:hover { color: var(--terra-dark); }
+.brand-logo {
+  display: block;
+  height: 3.5rem;
+  width: auto;
+}
 
 .nav-toggle {
   display: inline-flex;
@@ -178,6 +187,9 @@ a:hover { color: var(--terra); }
 }
 
 @media (min-width: 56rem) {
+  .header-inner { min-height: 5rem; }
+  .brand { font-size: 1.3rem; }
+  .brand-logo { height: 4rem; }
   .nav-toggle { display: none; }
   .nav { display: block !important; width: auto; }
   .nav ul { flex-direction: row; padding: 0; gap: 1.5rem; }
@@ -241,6 +253,28 @@ a:hover { color: var(--terra); }
 /* ---------- hero ---------- */
 
 .hero { padding: 2.75rem 0 3rem; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+}
+.hero-inner > .eyebrow { grid-column: 1; grid-row: 1; }
+.hero-inner > h1 { grid-column: 1; grid-row: 2; }
+.hero-inner > .lead { grid-column: 1; grid-row: 3; margin-bottom: 0; }
+.hero-logo {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: center;
+  justify-self: center;
+  width: 10rem;
+  height: auto;
+}
+@media (max-width: 55.99rem) {
+  .hero-inner { display: block; }
+  .hero-logo { display: block; margin: 1.5rem auto 0; }
+}
+@media (min-width: 56rem) {
+  .hero-logo { width: min(19rem, 100%); }
+}
 .hero p.lead {
   font-size: clamp(1.05rem, 2.2vw, 1.25rem);
   color: var(--ink-soft);
